@@ -12,9 +12,7 @@ jobs:
 
     steps:
       - name: checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+        uses: actions/checkout@v7
       - uses: DeterminateSystems/determinate-nix-action@v3
         with:
           extra-conf: |
@@ -38,9 +36,7 @@ jobs:
 
     steps:
     - name: checkout
-      uses: actions/checkout@v4
-      with:
-        fetch-depth: 0
+      uses: actions/checkout@v7
 
     - uses: DeterminateSystems/determinate-nix-action@v3
       with:
@@ -48,15 +44,15 @@ jobs:
           lazy-trees = true
           eval-cores = 0
 
-    - uses: endersonmenezes/free-disk-space@v3
+    - uses: endersonmenezes/free-disk-space@v4
       with:
         remove_android: true
         remove_dotnet: true
         remove_haskell: true
         rm_cmd: rmz
-        rmz_version: 3.1.1
+        rmz_version: 3.2.1
 
-    - uses: cachix/cachix-action@v16
+    - uses: cachix/cachix-action@v18
       env:
         CACHIX_AUTH_TOKEN_PRESENT: ${{ secrets.CACHIX_AUTH_TOKEN != '' }}
       if: ${{ env.CACHIX_AUTH_TOKEN_PRESENT == 'true' }}
@@ -80,7 +76,7 @@ jobs:
 
     - name: Upload docs
       if: matrix.system == 'x86_64-linux' && matrix.version.nixpkgs == 'nixos-unstable'
-      uses: actions/upload-pages-artifact@v3
+      uses: actions/upload-pages-artifact@v5
       with:
         path: ./result
 
@@ -98,4 +94,4 @@ jobs:
       pages: write
       id-token: write
     steps:
-    - uses: actions/deploy-pages@v4
+    - uses: actions/deploy-pages@v5
